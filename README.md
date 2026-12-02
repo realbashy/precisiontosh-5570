@@ -23,7 +23,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **Model** | Dell Precision 5570 | `Supported` ||
 | **Processor** | Intel Core i7-12800H | `Working` | `CpuTscSync` (`TSC_sync_margin=0 -cputsclock`); `CpuTopologyRebuild` disabled |
 | **Integrated GPU** | Intel Iris X<sup>e</sup> Graphics GT2 (`8086:46A6`) | `Working` | 1536 MB VRAM, Metal 2, Full QE/CI via `WhateverXe v0.7.0` |
-| **Dedicated GPU**  | NVIDIA RTX A1000 GPU (4 GB VRAM) [`10de-25b9`] | `Not tested` | Using nullmoth’s [nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver), it shows up and shows Metal 2 acceleration, however this model has no way to route any of its display outputs to it. |
+| **Dedicated GPU**  | NVIDIA RTX A1000 GPU (4 GB VRAM) [`10de-25b9`] | `Not working` |  |
 | **RAM** | 16 GB DDR5 4800 MHz (8 GB SODIMMs) | `Working` | Dual-Channel |
 | **Storage** | 2 TB Samsung 970 EVO Plus NVMe SSD [`144d:a808`]| `Working` | Managed via `NVMeFix.kext v1.1.4` |
 | **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Working` | Native brightness slider |
@@ -37,8 +37,8 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **USB Ports** | Two Thunderbolt 4 ports on the left side of the laptop [`8086:466e`, `8086:463f`] and a USB 3.2 Gen 2 port with DisplayPort Alt Mode on the right side [`8086:51ed`] | `Works` | USB works, and devices connected over Thunderbolt *may* work[^1]. |
 | **Battery / Power** | | `Works` | Accurate readout & AC state via `SMCBatteryManager` |
 
-[^1]: I do not have any other Thunderbolt devices except for the dock for me to test; however if I booted with the dock plugged in, a icon in the menu bar showed up with the option to turn off what it thinks are PCMCIA cards.
-[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed and that WhateverXe is disabled.
+[^1]: I do not have any other Thunderbolt devices except for the dock for me to test; however if I booted with the dock plugged in, an icon in the menu bar showed up with the option to turn off what it thinks are PCMCIA cards.
+[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed (it doesn’t detect hotplugging), and that WhateverXe is disabled.
 
 ---
 
@@ -51,7 +51,7 @@ sudo ./Utilities/postinstall.sh
 ```
 (*Or double-click [`Utilities/Restore_1536MB_Acceleration.command`](Utilities/Restore_1536MB_Acceleration.command) in the Finder.*)
 
-### What `activate_acceleration.sh` Automates
+### What `postinstall.sh` Automates
 1. Purges any conflicting `/Library/Extensions` audio kexts (`HDAUniversal.kext`, `VoodooHDA.kext`, `AppleHDADisabler.kext`).
 2. Clears macOS extension staging (`kmutil clear-staging`).
 3. Locates or downloads `WhateverXe-Graphics-0.4.0.pkg` and validates `/Library/Extensions/AppleIntelTGL*` + `/Library/GPUBundles`.
