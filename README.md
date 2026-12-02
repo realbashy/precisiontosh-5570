@@ -21,14 +21,14 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | Component | Hardware Details | Status | Notes |
 | :--- | :--- | :---: | :--- |
 | **Model** | Dell Precision 5570 | `Supported` ||
-| **Processor** | Intel Core i7-12800H | `Working` | `CpuTscSync` (`TSC_sync_margin=0 -cputsclock`); `CpuTopologyRebuild` disabled |
-| **Integrated GPU** | Intel Iris X<sup>e</sup> Graphics GT2 (`8086:46A6`) | `Working` | 1536 MB VRAM, Metal 2, Full QE/CI via `WhateverXe v0.7.0` |
-| **Dedicated GPU**  | NVIDIA RTX A1000 GPU (4 GB VRAM) [`10de-25b9`] | `Not working` |  |
-| **RAM** | 16 GB DDR5 4800 MHz (8 GB SODIMMs) | `Working` | Dual-Channel |
-| **Storage** | 2 TB Samsung 970 EVO Plus NVMe SSD [`144d:a808`]| `Working` | Managed via `NVMeFix.kext v1.1.4` |
-| **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Working` | Native brightness slider |
-| **External Displays** | Through the Thunderbolt 4 ports or USB-C port with DP Alt Mode | `Not working` | See [^2].
-| **Trackpad** | Precision Touchpad  | `Working` | Smooth cursor, clicks & gestures via `VoodooI2C v2.9.1` + `VoodooI2CHID` (`-vi2c-force-polling`) |
+| **Processor** | Intel Core i7-12800H | `Works` | `CpuTscSync` (`TSC_sync_margin=0 -cputsclock`); `CpuTopologyRebuild` disabled |
+| **Integrated GPU** | Intel Iris X<sup>e</sup> Graphics GT2 (`8086:46A6`) | `Works` | 1536 MB VRAM, Metal 2, Full QE/CI via `WhateverXe v0.7.0` |
+| **Dedicated GPU**  | NVIDIA RTX A1000 GPU (4 GB VRAM) [`10de-25b9`] | `Not Working` |  |
+| **RAM** | 16 GB DDR5 4800 MHz (8 GB SODIMMs) | `Works` | Dual-Channel |
+| **Storage** | 2 TB Samsung 970 EVO Plus NVMe SSD [`144d:a808`]| `Works` | Managed via `NVMeFix.kext v1.1.4` |
+| **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Works` | Native brightness slider |
+| **External Displays** | Through the Thunderbolt 4 ports or USB-C port with DP Alt Mode | `Not Working` | See [^2].
+| **Trackpad** | Precision Touchpad  | `Works` | Smooth cursor, clicks & gestures via `VoodooI2C v2.9.1` + `VoodooI2CHID` (`-vi2c-force-polling`) |
 | **Keyboard** | PS/2 Keyboard | `Works` | `VoodooPS2Controller v2.3.8` |
 | **Audio (Internal)** | Realtek ALC289 [`8086:51c8`] | `Works` | Sound from the internal speakers only outputs through the tweeters, not the subwoofers. With `alcid=33`, the sound outputs exclusively through the woofers (which sounds better than just the tweeters.)  |
 | **Bluetooth** | Intel AX211 [`8086:51f0`] | `Works` | Scanning, pairing, mic input & A2DP audio with [BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM/), [IntelBTPatcher](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/), & [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/) |
