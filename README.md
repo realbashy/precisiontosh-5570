@@ -27,7 +27,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **RAM** | 16 GB DDR5 4800 MHz (8 GB SODIMMs) | `Working` | Dual-Channel |
 | **Storage** | 2 TB Samsung 970 EVO Plus NVMe SSD / 2 TB WD_BLACK SN770 NVMe SSD | `Working` | Managed via `NVMeFix.kext v1.1.4` |
 | **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Working` | Native brightness slider |
-| **External Displays** | Through the Thunderbolt 4 ports or USB-C port with DP Alt Mode | `Not working` | [^2]
+| **External Displays** | Through the Thunderbolt 4 ports or USB-C port with DP Alt Mode | `Not working` | See[^2]
 | **Trackpad** | Precision Touchpad  | `Working` | Smooth cursor, clicks & gestures via `VoodooI2C v2.9.1` + `VoodooI2CHID` (`-vi2c-force-polling`) |
 | **Keyboard** | PS/2 Keyboard | `Working` | `VoodooPS2Controller v2.3.8` |
 | **Audio (Internal)** | Realtek ALC289 | `Somewhat working` | Sound from the internal speakers only outputs through the tweeters, not the subwoofers. With `alcid=33`, the sound outputs exclusively through the woofers.  |
@@ -38,7 +38,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **Battery / Power** | | `Working` | Accurate readout & AC state via `SMCBatteryManager` |
 
 [^1]: I do not have any other Thunderbolt devices except for the dock for me to test; however if I booted with the dock plugged in, a icon in the menu bar showed up with the option to turn off what it thinks are PCMCIA cards.
-[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed.wha
+[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed and that WhateverXe is disabled.
 
 ---
 
@@ -178,3 +178,6 @@ precisiontosh-5570/
 ---
 
 Please feel free to leave a star if you found this helpful.
+
+---
+
