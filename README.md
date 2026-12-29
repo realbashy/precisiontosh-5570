@@ -156,7 +156,7 @@ precisiontosh-5570/
 │   ├── Restore_1536MB_Acceleration.command
 │   ├── fix_tethering.sh
 │   ├── optimize_power.sh
-│   └── generate_smbios.md # run this before booting into recovery!
+│   └── generate_smbios.md # make sure to read before booting into recovery for the first time
 └── README.md
 ```
 
