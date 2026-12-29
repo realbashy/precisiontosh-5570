@@ -26,7 +26,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **Dedicated GPU**  | NVIDIA RTX A1000 GPU (4 GB VRAM) [`10de-25b9`] | `Not Working` |  |
 | **RAM** | 16 GB DDR5 4800 MHz (8 GB SODIMMs) | `Works` | Dual-Channel |
 | **Storage** | 2 TB Samsung 970 EVO Plus NVMe SSD [`144d:a808`]| `Works` | Managed via `NVMeFix.kext v1.1.4` |
-| **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Works` | Native brightness slider |
+| **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Works` | Native brightness slider, but brightness keys do not work |
 | **External Displays** | Through the Thunderbolt 4 ports or USB-C port with DP Alt Mode | `Not Working` | See [^2].
 | **Trackpad** | Precision Touchpad  | `Works` | Smooth cursor, clicks & gestures via `VoodooI2C v2.9.1` + `VoodooI2CHID` (`-vi2c-force-polling`) |
 | **Keyboard** | PS/2 Keyboard | `Works` | `VoodooPS2Controller v2.3.8` |
@@ -34,11 +34,10 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **Bluetooth** | Intel AX211 [`8086:51f0`] | `Works` | Scanning, pairing, mic input & A2DP audio with [BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM/), [IntelBTPatcher](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/), & [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/) |
 | **Wi-Fi** | Intel AX211 [`8086:51f0`] | `Works` ||
 | **Webcam** | Sonix webcam | `Works` |  |
-| **USB Ports** | Two Thunderbolt 4 ports on the left side of the laptop [`8086:466e`, `8086:463f`] and a USB 3.2 Gen 2 port with DisplayPort Alt Mode on the right side [`8086:51ed`] | `Works` | USB works, and devices connected over Thunderbolt *may* work[^1]. |
+| **USB Ports** | Two Thunderbolt 4 ports on the left side of the laptop [`8086:466e`, `8086:463f`] and a USB 3.2 Gen 2 port with DisplayPort Alt Mode on the right side [`8086:51ed`] | `Works` | USB works, and with [OpenUSB4](../../../../yuanshuai2017/OpenUSB4), hotplugging Thunderbolt devices works. |
 | **Battery / Power** | | `Works` | Accurate readout & AC state via `SMCBatteryManager` |
 
-[^1]: I do not have any other Thunderbolt devices except for the dock for me to test; however if I booted with the dock plugged in, an icon in the menu bar showed up with the option to turn off what it thinks are PCMCIA cards.
-[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed (it doesn’t detect hotplugging), and that WhateverXe is disabled.
+[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed or press <kbd>Fn</kbd> + <kbd>F8</kbd> in the BIOS to switch display output, and that WhateverXe is disabled.
 
 ---
 
