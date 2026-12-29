@@ -8,7 +8,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 
 | System Overview & Specs | Iris X<sup>e</sup> Metal 2 Graphics Acceleration (with the A1000) |
 | :---: | :---: |
-| ![System Overview](Screenshots/01_System_Overview.png) | ![Metal 2 QE/CI](Screenshots/02_GPU_Metal_Acceleration.png) |
+| ![A screenshot of Hackintool showing the system overview](Screenshots/01_System_Overview.png) | ![A screenshot of macOS’ System Profiler showing the Intel Iris Xe GPU and the NVIDIA RTX A1000 GPU, with the latter having Metal 2 acceleration](Screenshots/02_GPU_Metal_Acceleration.png) |
 
 | Peripherals & Storage | Full PCIe Device Tree |
 | :---: | :---: |
@@ -27,7 +27,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **RAM** | 16 GB DDR5 4800 MHz (8 GB SODIMMs) | `Works` | Dual-Channel |
 | **Storage** | 2 TB Samsung 970 EVO Plus NVMe SSD [`144d:a808`]| `Works` | Managed via `NVMeFix.kext v1.1.4` |
 | **Display** | 15″ Full HD (1920x1200) 60Hz eDP Panel | `Works` | Native brightness slider, but brightness keys do not work |
-| **External Displays** | Through the Thunderbolt 4 ports or USB-C port with DP Alt Mode | `Not Working` | See [^2].
+| **External Displays** | Through the USB-C port with DP Alt Mode ([OpenUSB4](../../../../yuanshuai2017/OpenUSB4) doesn’t have support for external displays over Thunderbolt / USB4.) | `Works` | macOS doesn’t have MST, which is required for outputting to more than one display without them being mirrored.
 | **Trackpad** | Precision Touchpad  | `Works` | Smooth cursor, clicks & gestures via `VoodooI2C v2.9.1` + `VoodooI2CHID` (`-vi2c-force-polling`) |
 | **Keyboard** | PS/2 Keyboard | `Works` | `VoodooPS2Controller v2.3.8` |
 | **Audio (Internal)** | Realtek ALC289 [`8086:51c8`] | `Works` | Sound from the internal speakers only outputs through the tweeters, not the subwoofers. With `alcid=33`, the sound outputs exclusively through the woofers (which sounds better than just the tweeters.)  |
@@ -36,8 +36,6 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 | **Webcam** | Sonix webcam | `Works` |  |
 | **USB Ports** | Two Thunderbolt 4 ports on the left side of the laptop [`8086:466e`, `8086:463f`] and a USB 3.2 Gen 2 port with DisplayPort Alt Mode on the right side [`8086:51ed`] | `Works` | USB works, and with [OpenUSB4](../../../../yuanshuai2017/OpenUSB4), hotplugging Thunderbolt devices works. |
 | **Battery / Power** | | `Works` | Accurate readout & AC state via `SMCBatteryManager` |
-
-[^2]: When plugged into a Dell Thunderbolt 4 dock (`SD25TB4`), it does not output to a display. You *can* get an unaccelerated output, provided that you start macOS with the lid closed or press <kbd>Fn</kbd> + <kbd>F8</kbd> in the BIOS to switch display output, and that WhateverXe is disabled.
 
 ---
 
@@ -64,12 +62,13 @@ sudo ./Utilities/postinstall.sh
 > 1. **DO NOT open System Settings → Privacy & Security!**
 > 2. **DO NOT click “Allow” or “Restart” inside System Settings!**
 >
-> Clicking Restart inside System Settings runs macOS’ `kmutil rebuild` **without** `--allow-missing-kdk`, wiping your Iris X<sup>e</sup> drivers back to 7 MB VESA mode.
+> Clicking Restart inside System Settings runs macOS’ `kmutil rebuild` **without** `--allow-missing-kdk`, which will not let WhateverXe load, forcing the graphics to run in VESA mode.
 >
-> **Safe Reboot:** Press <kbd>Enter</kbd> directly in the Terminal script prompt → press **<kbd>Spacebar</kbd> → Reset NVRAM** once at the OpenCore picker → boot macOS normally.
+> **Safe Reboot:** Press <kbd>Enter</kbd> directly in the Terminal script prompt → press **<kbd>Spacebar</kbd> → Reset NVRAM** once at the OpenCore picker → boot macOS normally[^1].
 
 ---
 
+[^1]: This will wipe out any custom boot entries you have, so you may have issues booting other OSes.
 ## Installation & Setup Guide
 
 ### 1. BIOS Settings (<kbd>F2</kbd>)
@@ -83,7 +82,7 @@ Use **[GenSMBIOS](https://github.com/corpnewt/GenSMBIOS)** for **`MacBookPro16,2
 
 ### 3. Deploy to USB & Boot
 1. Copy the [`EFI/`](EFI/) folder from this repository to the root of your FAT32 EFI partition (test on a USB drive first before touching your internal SSD!).
-2. **Do not delete or overwrite `EFI/Microsoft` on your internal NVMe SSD** when dual-booting Windows.
+2. **Do not delete or overwrite `EFI/Microsoft` on your internal NVMe SSD** if you are dual-booting Windows.
 3. Boot via <kbd>F12</kbd> → select USB → press **<kbd>Spacebar</kbd> → Reset NVRAM** on first boot → boot macOS.
 
 ---
