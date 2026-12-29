@@ -6,7 +6,7 @@ An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 o
 
 ## Screenshots & System Verification
 
-| System Overview & Specs | Iris X<sup>e</sup> Metal 2 Graphics Acceleration (with the A1000) |
+| System Overview & Specs | Iris X<sup>e</sup> Metal 2 Graphics Acceleration (with an external display) |
 | :---: | :---: |
 | ![A screenshot of Hackintool showing the system overview](Screenshots/01_System_Overview.png) | ![A screenshot of macOS’ System Profiler showing the Intel Iris Xe GPU and the NVIDIA RTX A1000 GPU, with the latter having Metal 2 acceleration](Screenshots/02_GPU_Metal_Acceleration.png) |
 
