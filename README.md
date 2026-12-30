@@ -1,6 +1,6 @@
 # Dell Precision 5570 — Complete macOS OpenCore Guide & EFI
 
-An actively maintained OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 on a Dell Precision 5570 with an Intel i7-12800H and Iris X<sup>e</sup> graphics.
+An ~~actively maintained~~ OpenCore 1.0.8 EFI guide for running macOS Tahoe 26.7.2 on a Dell Precision 5570 with an Intel i7-12800H and Iris X<sup>e</sup> graphics.
 
 ---
 
